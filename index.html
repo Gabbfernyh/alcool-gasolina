@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Javascript -->
+  <script type="text/javascript" src="js/script.js"></script>
+
+  <title>Álcool ou Gasolina</title>
+
+</head>
+
+<body class="fuel-page">
+
+  <div class="container fuel-layout">
+    <div class="row justify-content-center align-items-center fuel-stage">
+      <div class="col-12">
+        <div class="fuel-shell mx-auto">
+          <div class="row no-gutters align-items-stretch">
+            <div class="col-lg-5">
+              <aside class="fuel-visual h-100">
+                <div class="fuel-visual-overlay"></div>
+                <div class="fuel-visual-content">
+                  <span class="fuel-badge">
+                    <i class="bi bi-fuel-pump-fill"></i>
+                    Comparador inteligente
+                  </span>
+
+                  <h1 class="fuel-hero-title">Gasolina na frente, visual no ponto</h1>
+                  <p class="fuel-hero-text">
+                    Um painel com cara de posto premium para decidir em segundos qual combustível compensa mais.
+                  </p>
+
+                  <div class="fuel-dashboard">
+                    <div class="fuel-gauge">
+                      <span class="fuel-gauge-label">Octanagem</span>
+                      <strong>87</strong>
+                    </div>
+                    <div class="fuel-gauge">
+                      <span class="fuel-gauge-label">Economia</span>
+                      <strong>70%</strong>
+                    </div>
+                  </div>
+
+                  <div class="fuel-hero-cards">
+                    <div class="fuel-mini-card">
+                      <i class="bi bi-fuel-pump"></i>
+                      <span>Álcool</span>
+                    </div>
+                    <div class="fuel-mini-card">
+                      <i class="bi bi-speedometer"></i>
+                      <span>Gasolina</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card fuel-card border-0 h-100">
+                <div class="card-body">
+                  <span class="fuel-kicker">Simulador de abastecimento</span>
+                  <h2 class="card-title">É melhor utilizar Álcool ou Gasolina?</h2>
+                  <p class="fuel-subtitle">
+                    Informe os preços abaixo para comparar o custo-benefício e escolher a melhor opção para o seu tanque.
+                  </p>
+
+                  <div class="fuel-info-strip">
+                    <div class="fuel-info-item">
+                      <i class="bi bi-fire"></i>
+                      <span>Comparativo instantâneo</span>
+                    </div>
+                    <div class="fuel-info-item">
+                      <i class="bi bi-sign-turn-right-fill"></i>
+                      <span>Base 70/30</span>
+                    </div>
+                  </div>
+
+                  <form>
+                    <div class="form-group">
+                      <label for="alcool">Preço do álcool</label>
+                      <div class="input-group input-group-lg fuel-input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">R$</span>
+                        </div>
+                        <input type="text" placeholder="Digite o preço do álcool (ex: 2.20)" class="form-control"
+                          id="alcool">
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="gasolina">Preço da gasolina</label>
+                      <div class="input-group input-group-lg fuel-input-group">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text">R$</span>
+                        </div>
+                        <input type="text" placeholder="Digite o preço da gasolina (ex: 3.50)" class="form-control"
+                          id="gasolina">
+                      </div>
+                    </div>
+
+                    <div class="alert alert-primary fuel-result d-flex align-items-center mb-4" id="resultado">
+                      <i class="bi bi-speedometer2 mr-2"></i>
+                      <span>Informe os valores para comparar</span>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-lg btn-block fuel-btn" onclick="calcularPreco()">
+                      <i class="bi bi-search mr-2"></i>
+                      Calcular melhor opção
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

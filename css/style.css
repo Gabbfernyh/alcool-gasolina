@@ -1,0 +1,387 @@
+:root {
+  --fuel-bg: #060b13;
+  --fuel-bg-soft: #132033;
+  --fuel-surface: #f6f4ef;
+  --fuel-surface-strong: #ffffff;
+  --fuel-text: #18202c;
+  --fuel-muted: #66707e;
+  --fuel-primary: #f97316;
+  --fuel-primary-dark: #d9480f;
+  --fuel-accent: #facc15;
+  --fuel-accent-dark: #b88900;
+  --fuel-line: rgba(12, 21, 34, 0.1);
+  --fuel-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body.fuel-page {
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  color: var(--fuel-text);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.16), transparent 18%),
+    radial-gradient(circle at 86% 14%, rgba(249, 115, 22, 0.22), transparent 16%),
+    linear-gradient(135deg, var(--fuel-bg) 0%, #101929 48%, var(--fuel-bg-soft) 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.fuel-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 110px
+    ),
+    linear-gradient(180deg, transparent 0%, rgba(250, 204, 21, 0.07) 100%);
+}
+
+.fuel-layout {
+  min-height: 100svh;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.fuel-stage {
+  min-height: calc(100svh - 2rem);
+}
+
+.fuel-shell {
+  max-width: 1120px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--fuel-shadow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fuel-visual {
+  position: relative;
+  min-height: 100%;
+  background-image:
+    linear-gradient(180deg, rgba(6, 12, 22, 0.18), rgba(6, 12, 22, 0.88)),
+    url("https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80");
+    /* https://images.unsplash.com/photo-1605152276897-4f618f831968?auto=format&fit=crop&w=1200&q=80 */
+  background-size: cover;
+  background-position: center;
+}
+
+.fuel-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(250, 204, 21, 0.24), transparent 34%),
+    linear-gradient(180deg, rgba(9, 17, 31, 0.02), rgba(9, 17, 31, 0.78));
+}
+
+.fuel-visual-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  padding: 2rem;
+  color: #fff8ea;
+}
+
+.fuel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.fuel-hero-title {
+  margin-bottom: 0.85rem;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 0.96;
+  font-weight: 800;
+}
+
+.fuel-hero-text {
+  max-width: 26rem;
+  margin-bottom: 1.4rem;
+  color: rgba(255, 248, 234, 0.84);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.fuel-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.fuel-gauge {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(12px);
+}
+
+.fuel-gauge-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fuel-gauge strong {
+  color: var(--fuel-accent);
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.fuel-hero-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.fuel-mini-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.fuel-mini-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.fuel-mini-card i {
+  color: var(--fuel-accent);
+}
+
+.fuel-card {
+  background:
+    linear-gradient(180deg, var(--fuel-surface) 0%, var(--fuel-surface-strong) 100%);
+}
+
+.fuel-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.1rem;
+}
+
+.fuel-kicker {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--fuel-primary-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fuel-card .card-title {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.fuel-subtitle {
+  margin-bottom: 1.3rem;
+  color: var(--fuel-muted);
+  line-height: 1.55;
+}
+
+.fuel-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.fuel-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(249, 115, 22, 0.12);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 246, 223, 0.95), rgba(255, 255, 255, 0.96));
+  color: #9a5416;
+  font-weight: 700;
+}
+
+.fuel-info-item i {
+  color: var(--fuel-primary);
+}
+
+.fuel-card label {
+  margin-bottom: 0.65rem;
+  color: var(--fuel-text);
+  font-weight: 700;
+}
+
+.fuel-input-group .input-group-text {
+  border: 1px solid var(--fuel-line);
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(180deg, #fff0be 0%, #ffd35c 100%);
+  color: #835400;
+  font-weight: 800;
+}
+
+.fuel-input-group .form-control {
+  height: calc(1.5em + 1.45rem + 2px);
+  border: 1px solid var(--fuel-line);
+  border-radius: 0 14px 14px 0;
+  background: #ffffff;
+  color: var(--fuel-text);
+  font-size: 1.03rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fuel-input-group .form-control::placeholder {
+  color: #97a0ac;
+}
+
+.fuel-input-group .form-control:focus {
+  border-color: rgba(249, 115, 22, 0.42);
+  box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.12);
+}
+
+.fuel-result {
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(249, 115, 22, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff1dd 0%, #fff8ef 100%);
+  color: #964b12;
+  font-weight: 700;
+}
+
+.fuel-result i {
+  color: var(--fuel-primary);
+  font-size: 1.1rem;
+}
+
+.fuel-btn {
+  border: 0;
+  border-radius: 16px;
+  padding: 0.95rem 1.2rem;
+  background: linear-gradient(135deg, var(--fuel-primary) 0%, var(--fuel-primary-dark) 100%);
+  box-shadow: 0 16px 28px rgba(217, 72, 15, 0.24);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.fuel-btn:hover,
+.fuel-btn:focus {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 20px 34px rgba(217, 72, 15, 0.28);
+}
+
+.fuel-btn:focus {
+  box-shadow:
+    0 20px 34px rgba(217, 72, 15, 0.28),
+    0 0 0 0.2rem rgba(249, 115, 22, 0.18);
+}
+
+@media (max-width: 991.98px) {
+  body.fuel-page {
+    overflow-y: auto;
+  }
+
+  .fuel-layout {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .fuel-stage {
+    min-height: auto;
+  }
+
+  .fuel-shell {
+    border-radius: 24px;
+  }
+
+  .fuel-visual {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fuel-shell {
+    border-radius: 20px;
+  }
+
+  .fuel-visual {
+    min-height: 260px;
+  }
+
+  .fuel-visual-content {
+    padding: 1.35rem;
+  }
+
+  .fuel-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fuel-card .card-body {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .fuel-card .card-title {
+    font-size: 1.95rem;
+  }
+
+  .fuel-hero-title {
+    font-size: 2.15rem;
+  }
+
+  .fuel-hero-text,
+  .fuel-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .fuel-info-strip {
+    gap: 0.6rem;
+  }
+
+  .fuel-info-item {
+    width: 100%;
+    justify-content: center;
+  }
+}
